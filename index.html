@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two-Player Word Guess Game</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+
+    <link href="styles.css" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="header">
+        <h1>🎯 Two-Player Word Guess Game</h1>
+        <p>Player 1 sets the secret word. Player 2 tries to guess it!</p>
+
+        <!-- Player setup -->
+        <div id="setupSection">
+            <label for="player1Name">Player 1 Name:</label>
+            <input type="text" id="player1Name" placeholder="Enter name"><br><br>
+
+            <label for="player2Name">Player 2 Name:</label>
+            <input type="text" id="player2Name" placeholder="Enter name"><br><br>
+
+            <button class="secondary" onclick="startSetup()">Start Game</button>
+        </div>
+
+        <!-- Secret word input (Player 1 only) -->
+        <div id="wordSection" style="display:none;">
+            <h3 id="wordPrompt"></h3>
+            <label for="secretWord">Enter a secret word:</label>
+            <input type="password" id="secretWord" placeholder="Type a word">
+            <button class="secondary" onclick="setSecretWord()">Set Word</button>
+        </div>
+
+        <!-- Guessing section (Player 2) -->
+        <div id="gameSection" style="display:none;">
+            <h3 id="turnInfo"></h3>
+            <label for="guess">Your Guess:</label>
+            <input type="text" id="guess" placeholder="Type your guess"><br><br>
+
+            <button class="secondary" onclick="checkWord()">Check Word</button>
+            <button class="reset" onclick="resetGame()">Reset Game</button>
+            <button class="secondary" id="playAgainBtn" style="display:none;" onclick="playAgain()">Play Again</button>
+
+            <p id="countdown" style="font-weight: bold; color: #e74c3c;"></p>
+            <p id="playerInfo"></p>
+            <p id="message"></p>
+            <p id="history"></p>
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>
